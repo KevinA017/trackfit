@@ -54,10 +54,10 @@ Cómo usar este plan:
 
 ## Fase 4 — Historial y detalle (07, 08)
 
-- [ ] 07 Historial: agrupado por mes, tarjetas de actividad, deslizar para recargar, carga progresiva, skeletons, "Sin conexión" y "Algo salió mal" con "Reintentar".
-- [ ] 07b Vacío con "Grabar actividad" que lleva a la pestaña Grabar.
-- [ ] 08 Detalle: barra con atrás, título y menú "…" (Renombrar y Eliminar), mapa con la ruta de `activity_points` por `seq`, fecha completa y tipo, cuatro métricas, gráficas de ritmo/velocidad y elevación (solo si hay datos).
-- [ ] Renombrar actualiza `activities.title`. Eliminar abre su hoja de confirmación y borra la actividad.
+- [x] 07 Historial: agrupado por mes, tarjetas de actividad, deslizar para recargar, carga progresiva, skeletons, "Sin conexión" y "Algo salió mal" con "Reintentar".
+- [x] 07b Vacío con "Grabar actividad" que lleva a la pestaña Grabar.
+- [x] 08 Detalle: barra con atrás, título y menú "…" (Renombrar y Eliminar), mapa con la ruta de `activity_points` por `seq`, fecha completa y tipo, cuatro métricas, gráficas de ritmo/velocidad y elevación (solo si hay datos).
+- [x] Renombrar actualiza `activities.title`. Eliminar abre su hoja de confirmación y borra la actividad.
 
 ## Fase 5 — Estadísticas (09)
 
