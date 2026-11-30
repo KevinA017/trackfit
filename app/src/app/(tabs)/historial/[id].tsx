@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -50,7 +50,7 @@ export default function DetalleScreen() {
   const [renaming, setRenaming] = useState(false);
   const [newTitle, setNewTitle] = useState('');
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     setError('');
 
@@ -69,9 +69,9 @@ export default function DetalleScreen() {
     setActivity(actResult.data as Activity);
     setNewTitle((actResult.data as Activity).title ?? '');
     setPoints((ptsResult.data as Point[]).map((p) => ({ latitude: p.lat, longitude: p.lon })));
-  }
+  }, [id]);
 
-  useEffect(() => { Promise.resolve().then(() => load()); }, [id]);
+  useEffect(() => { Promise.resolve().then(() => load()); }, [load]);
 
   async function handleRename() {
     if (!activity || !newTitle.trim()) return;

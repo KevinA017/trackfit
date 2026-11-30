@@ -69,10 +69,10 @@ Cómo usar este plan:
 
 ## Fase 6 — Perfil (10, 11, 12)
 
-- [ ] 10 Perfil: avatar con iniciales, nombre de usuario o "Sin nombre de usuario" con "Agregar", correo, resumen (actividades, distancia total, "Miembro desde"), Privacidad con los dos consentimientos de `consents` y enlaces a Términos y Política, "Editar perfil", "Cerrar sesión" y "Eliminar cuenta" separada al final.
-- [ ] 11 Editar perfil: nombre de usuario de 3 a 30 caracteres, error "Ese nombre ya está en uso." (violación de unicidad), "Guardar". La foto es opcional: si no existe un bucket de Storage para avatares, deja solo las iniciales y anótalo en "Notas".
-- [ ] Hoja "¿Cerrar sesión?" que cierra la sesión y vuelve a 01.
-- [ ] Hoja "¿Eliminar tu cuenta?" con contraseña; la acción queda sin conectar hasta que exista la Edge Function `delete-account`.
+- [x] 10 Perfil: avatar con iniciales, nombre de usuario o "Sin nombre de usuario" con "Agregar", correo, resumen (actividades, distancia total, "Miembro desde"), Privacidad con los dos consentimientos de `consents` y enlaces a Términos y Política, "Editar perfil", "Cerrar sesión" y "Eliminar cuenta" separada al final.
+- [x] 11 Editar perfil: nombre de usuario de 3 a 30 caracteres, error "Ese nombre ya está en uso." (violación de unicidad), "Guardar". La foto es opcional: si no existe un bucket de Storage para avatares, deja solo las iniciales y anótalo en "Notas".
+- [x] Hoja "¿Cerrar sesión?" que cierra la sesión y vuelve a 01.
+- [x] Hoja "¿Eliminar tu cuenta?" con contraseña; la acción queda sin conectar hasta que exista la Edge Function `delete-account`.
 
 ## Fase 7 — Pulido
 
@@ -83,4 +83,5 @@ Cómo usar este plan:
 
 ## Notas
 
-_(Decisiones tomadas durante la implementación.)_
+- **Fase 6 — Foto de perfil**: No se implementó carga de avatar porque no existe un bucket de Storage configurado en Supabase. El componente `Avatar` muestra iniciales del nombre de usuario sobre fondo `primarySoft`.
+- **Fase 6 — Eliminar cuenta**: `handleDeleteAccount` cierra la hoja pero no llama ninguna API hasta que exista la Edge Function `delete-account`, conforme a CLAUDE.md.
