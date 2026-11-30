@@ -61,11 +61,11 @@ Cómo usar este plan:
 
 ## Fase 5 — Estadísticas (09)
 
-- [ ] Control segmentado Semana / Mes / Total y chips Todas / Correr / Caminar / Bici.
-- [ ] Cuatro tarjetas de resumen del periodo.
-- [ ] Gráfica de barras de las últimas 8 semanas, agrupando `activities` por semana local (lunes) en el cliente; semana actual resaltada y valor al tocar una barra.
-- [ ] Récords personales desde `personal_records` por tipo.
-- [ ] 09b Vacío y estado de carga con skeletons.
+- [x] Control segmentado Semana / Mes / Total y chips Todas / Correr / Caminar / Bici.
+- [x] Cuatro tarjetas de resumen del periodo.
+- [x] Gráfica de barras de las últimas 8 semanas, agrupando `activities` por semana local (lunes) en el cliente; semana actual resaltada y valor al tocar una barra.
+- [x] Récords personales desde `personal_records` por tipo.
+- [x] 09b Vacío y estado de carga con skeletons.
 
 ## Fase 6 — Perfil (10, 11, 12)
 
