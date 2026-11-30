@@ -4,13 +4,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/use-colors';
 import { space, typography } from '@/constants/tokens';
 
-export default function HistorialScreen() {
+export default function EditarPerfilScreen() {
   const colors = useColors();
-
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <Text style={[typography.title, { color: colors.text }]}>Historial</Text>
+        <Text style={[typography.title, { color: colors.text }]}>Editar perfil</Text>
       </View>
     </SafeAreaView>
   );

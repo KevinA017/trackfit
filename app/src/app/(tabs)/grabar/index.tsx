@@ -6,7 +6,6 @@ import { space, typography } from '@/constants/tokens';
 
 export default function GrabarScreen() {
   const colors = useColors();
-
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.content}>

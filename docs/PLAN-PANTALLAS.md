@@ -21,18 +21,18 @@ Cómo usar este plan:
 
 ## Fase 1 — Base
 
-- [ ] Dependencias con `npx expo install`: `expo-location`, `react-native-maps`, `react-native-svg`, `@supabase/supabase-js`, `zustand` y el almacenamiento de sesión que indique la guía oficial de Supabase para Expo. Revisa la documentación de la versión de Expo del proyecto antes de usarlas.
-- [ ] `lib/supabase.ts` con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
-- [ ] `lib/format.ts`: distancia, tiempo, ritmo, velocidad, desnivel, fecha y hora, "Semana del …", "Miembro desde", título por defecto según hora. Con pruebas unitarias (instala el runner que recomiende Expo, p. ej. `jest-expo`).
-- [ ] Componentes restantes en `components/ui/`: Wordmark, TypeTag, ActivityTypeSelector (con variante "Todas"), SegmentedControl, ActivityCard, MetricCard, ConfirmSheet (las cinco variantes de la pantalla 12), Skeleton, ErrorBanner, EmptyState, GpsIndicator, MapView con ruta, marcadores y atribución visible.
-- [ ] Estructura de rutas con expo-router:
+- [x] Dependencias con `npx expo install`: `expo-location`, `react-native-maps`, `react-native-svg`, `@supabase/supabase-js`, `zustand` y el almacenamiento de sesión que indique la guía oficial de Supabase para Expo. Revisa la documentación de la versión de Expo del proyecto antes de usarlas.
+- [x] `lib/supabase.ts` con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+- [x] `lib/format.ts`: distancia, tiempo, ritmo, velocidad, desnivel, fecha y hora, "Semana del …", "Miembro desde", título por defecto según hora. Con pruebas unitarias (instala el runner que recomiende Expo, p. ej. `jest-expo`).
+- [x] Componentes restantes en `components/ui/`: Wordmark, TypeTag, ActivityTypeSelector (con variante "Todas"), SegmentedControl, ActivityCard, MetricCard, ConfirmSheet (las cinco variantes de la pantalla 12), Skeleton, ErrorBanner, EmptyState, GpsIndicator, MapView con ruta, marcadores y atribución visible.
+- [x] Estructura de rutas con expo-router:
   - `(auth)/login` (01), `(auth)/registro` (02)
   - `(tabs)/grabar` (04) con `grabar/permiso` (03/03b), `grabar/grabando` (05/05b), `grabar/resumen` (06)
   - `(tabs)/historial` (07/07b) con `historial/[id]` (08)
   - `(tabs)/estadisticas` (09/09b)
   - `(tabs)/perfil` (10) con `perfil/editar` (11)
   - Redirección según la sesión: sin sesión → login; con sesión → pestañas.
-- [ ] La barra de pestañas se oculta en Grabando y Pausada.
+- [x] La barra de pestañas se oculta en Grabando y Pausada.
 
 ## Fase 2 — Acceso (01, 02)
 

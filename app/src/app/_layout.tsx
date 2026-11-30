@@ -1,9 +1,10 @@
-import { DarkTheme, DefaultTheme, ThemeProvider, Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect, useState } from 'react';
+import { DarkTheme, DefaultTheme, ThemeProvider, Stack, router, useSegments } from 'expo-router';
+import type { Session } from '@supabase/supabase-js';
 
+import { supabase } from '@/lib/supabase';
 import { useColors } from '@/hooks/use-colors';
-import { palette, size, typography } from '@/constants/tokens';
+import { palette } from '@/constants/tokens';
 
 const LightTheme = {
   ...DefaultTheme,
@@ -31,84 +32,46 @@ const TrackFitDarkTheme = {
   },
 };
 
+function useAuthRedirect(session: Session | null, loaded: boolean) {
+  const segments = useSegments();
+  useEffect(() => {
+    if (!loaded) return;
+    const inAuth = (segments as string[])[0] === '(auth)';
+    if (!session && !inAuth) {
+      router.replace('/(auth)/login' as any);
+    } else if (session && inAuth) {
+      router.replace('/(tabs)/grabar' as any);
+    }
+  }, [session, loaded, segments]);
+}
+
 export default function RootLayout() {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
   const isDark = colors === palette.dark;
   const theme = isDark ? TrackFitDarkTheme : LightTheme;
 
+  const [session, setSession] = useState<Session | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setLoaded(true);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+      setSession(session);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useAuthRedirect(session, loaded);
+
   return (
     <ThemeProvider value={theme}>
-      <Tabs
-        screenOptions={{
-          headerShown: false,
-          tabBarActiveTintColor: colors.primary,
-          tabBarInactiveTintColor: colors.textSecondary,
-          tabBarStyle: {
-            backgroundColor: colors.background,
-            borderTopColor: colors.border,
-            height: size.tabbar + insets.bottom,
-            paddingBottom: insets.bottom,
-          },
-          tabBarLabelStyle: {
-            fontSize: typography.label.fontSize,
-            lineHeight: typography.label.lineHeight,
-            fontWeight: typography.label.fontWeight,
-          },
-        }}>
-        <Tabs.Screen
-          name="index"
-          options={{
-            title: 'Grabar',
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{ ios: 'play.circle', android: 'play_circle', web: 'play_circle' }}
-                tintColor={color}
-                size={22}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="historial"
-          options={{
-            title: 'Historial',
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{ ios: 'clock', android: 'schedule', web: 'schedule' }}
-                tintColor={color}
-                size={22}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="estadisticas"
-          options={{
-            title: 'Estadísticas',
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{ ios: 'chart.bar', android: 'bar_chart', web: 'bar_chart' }}
-                tintColor={color}
-                size={22}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="perfil"
-          options={{
-            title: 'Perfil',
-            tabBarIcon: ({ color }) => (
-              <SymbolView
-                name={{ ios: 'person', android: 'person', web: 'person' }}
-                tintColor={color}
-                size={22}
-              />
-            ),
-          }}
-        />
-      </Tabs>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
     </ThemeProvider>
   );
 }
