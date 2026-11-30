@@ -6,18 +6,25 @@ import { size, space, typography } from '@/constants/tokens';
 
 type CheckboxProps = {
   checked: boolean;
-  onPress: () => void;
-  children: React.ReactNode;
+  onPress?: () => void;
+  onChange?: (checked: boolean) => void;
+  children?: React.ReactNode;
+  label?: string;
 };
 
-export function Checkbox({ checked, onPress, children }: CheckboxProps) {
+export function Checkbox({ checked, onPress, onChange, children, label }: CheckboxProps) {
+  function handlePress() {
+    onPress?.();
+    onChange?.(!checked);
+  }
   const colors = useColors();
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={handlePress}
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
+      accessibilityLabel={label ?? (typeof children === 'string' ? children : undefined)}
       style={styles.row}>
       <View
         style={[
@@ -34,7 +41,7 @@ export function Checkbox({ checked, onPress, children }: CheckboxProps) {
           />
         ) : null}
       </View>
-      <Text style={[styles.label, { color: colors.text }]}>{children}</Text>
+      <Text style={[styles.label, { color: colors.text }]}>{children ?? label}</Text>
     </Pressable>
   );
 }

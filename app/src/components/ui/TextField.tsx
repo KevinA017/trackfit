@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, type TextInputProps, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 
 import { useColors } from '@/hooks/use-colors';
@@ -14,6 +14,9 @@ type TextFieldProps = {
   error?: string;
   help?: string;
   optional?: boolean;
+  keyboardType?: TextInputProps['keyboardType'];
+  autoCapitalize?: TextInputProps['autoCapitalize'];
+  autoComplete?: TextInputProps['autoComplete'];
 };
 
 export function TextField({
@@ -25,6 +28,9 @@ export function TextField({
   error,
   help,
   optional,
+  keyboardType,
+  autoCapitalize,
+  autoComplete,
 }: TextFieldProps) {
   const colors = useColors();
   const [focused, setFocused] = useState(false);
@@ -53,6 +59,9 @@ export function TextField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           accessibilityLabel={label}
+          keyboardType={keyboardType}
+          autoCapitalize={autoCapitalize}
+          autoComplete={autoComplete}
           style={[styles.input, { color: colors.text }]}
         />
         {secureTextEntry ? (

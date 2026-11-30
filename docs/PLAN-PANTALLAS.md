@@ -36,10 +36,10 @@ Cómo usar este plan:
 
 ## Fase 2 — Acceso (01, 02)
 
-- [ ] 01 Inicio de sesión: wordmark, frase, correo, contraseña con mostrar/ocultar, error "Correo o contraseña incorrectos.", enlace a registro.
-- [ ] 02 Registro: validaciones ("Usa al menos 8 caracteres.", "Las contraseñas no coinciden.", "Ya existe una cuenta con este correo."), indicador de requisitos, tres casillas sin marcar, botón desactivado con el texto que explica por qué.
-- [ ] `signUp` con `options.data: { terms_version: '1.0', location_consent_version: '1.0' }`. La casilla de 16 años no se guarda.
-- [ ] La sesión persiste al cerrar y abrir la app.
+- [x] 01 Inicio de sesión: wordmark, frase, correo, contraseña con mostrar/ocultar, error "Correo o contraseña incorrectos.", enlace a registro.
+- [x] 02 Registro: validaciones ("Usa al menos 8 caracteres.", "Las contraseñas no coinciden.", "Ya existe una cuenta con este correo."), indicador de requisitos, tres casillas sin marcar, botón desactivado con el texto que explica por qué.
+- [x] `signUp` con `options.data: { terms_version: '1.0', location_consent_version: '1.0' }`. La casilla de 16 años no se guarda.
+- [x] La sesión persiste al cerrar y abrir la app.
 
 ## Fase 3 — Grabar (03–06 y confirmaciones)
 
