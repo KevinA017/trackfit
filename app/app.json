@@ -33,7 +33,13 @@
           "imageWidth": 76
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "TrackFit usa tu ubicación mientras grabas una actividad para dibujar tu ruta y calcular distancia y ritmo."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

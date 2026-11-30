@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 
 import { useColors } from '@/hooks/use-colors';
@@ -21,32 +21,41 @@ export default function GrabarScreen() {
   const [gpsStatus, setGpsStatus] = useState<GpsStatus>('searching');
   const watchRef = useRef<Location.LocationSubscription | null>(null);
 
-  useEffect(() => {
-    let mounted = true;
+  useFocusEffect(
+    useCallback(() => {
+      let mounted = true;
 
-    async function startWatch() {
-      const { status } = await Location.getForegroundPermissionsAsync();
-      if (status !== 'granted') return;
-
-      watchRef.current = await Location.watchPositionAsync(
-        { accuracy: Location.Accuracy.BestForNavigation, timeInterval: 2000, distanceInterval: 5 },
-        (loc) => {
-          if (!mounted) return;
-          const acc = loc.coords.accuracy ?? null;
-          setCurrentPosition({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
-          setAccuracy(acc);
-          if (acc === null || acc <= 50) setGpsStatus('good');
-          else setGpsStatus('weak');
+      async function startWatch() {
+        const { status } = await Location.getForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          router.push('/(tabs)/grabar/permiso' as any);
+          return;
         }
-      );
-    }
 
-    startWatch();
-    return () => {
-      mounted = false;
-      watchRef.current?.remove();
-    };
-  }, []);
+        watchRef.current = await Location.watchPositionAsync(
+          { accuracy: Location.Accuracy.BestForNavigation, timeInterval: 2000, distanceInterval: 5 },
+          (loc) => {
+            if (!mounted) return;
+            const acc = loc.coords.accuracy ?? null;
+            setCurrentPosition({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
+            setAccuracy(acc);
+            if (acc === null || acc <= 50) setGpsStatus('good');
+            else setGpsStatus('weak');
+          }
+        );
+      }
+
+      setGpsStatus('searching');
+      setCurrentPosition(null);
+      startWatch();
+
+      return () => {
+        mounted = false;
+        watchRef.current?.remove();
+        watchRef.current = null;
+      };
+    }, [])
+  );
 
   async function handleIniciar() {
     const { status } = await Location.getForegroundPermissionsAsync();
