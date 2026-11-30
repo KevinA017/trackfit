@@ -1,12 +1,19 @@
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
+
+// expo-secure-store is native-only. On web fall back to localStorage.
+const isNative = Platform.OS !== 'web';
 
 // Supabase tokens can exceed SecureStore's 2048-byte limit;
 // split across multiple entries.
 const CHUNK_SIZE = 2000;
 
 class LargeSecureStore {
-  async getItem(key: string) {
+  async getItem(key: string): Promise<string | null> {
+    if (!isNative) {
+      try { return typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null; } catch { return null; }
+    }
     const countStr = await SecureStore.getItemAsync(`${key}.n`);
     if (!countStr) return null;
     const count = parseInt(countStr, 10);
@@ -19,7 +26,11 @@ class LargeSecureStore {
     return parts.join('');
   }
 
-  async setItem(key: string, value: string) {
+  async setItem(key: string, value: string): Promise<void> {
+    if (!isNative) {
+      try { if (typeof localStorage !== 'undefined') localStorage.setItem(key, value); } catch { /* ignore */ }
+      return;
+    }
     const chunks: string[] = [];
     for (let i = 0; i < value.length; i += CHUNK_SIZE) {
       chunks.push(value.slice(i, i + CHUNK_SIZE));
@@ -30,7 +41,11 @@ class LargeSecureStore {
     );
   }
 
-  async removeItem(key: string) {
+  async removeItem(key: string): Promise<void> {
+    if (!isNative) {
+      try { if (typeof localStorage !== 'undefined') localStorage.removeItem(key); } catch { /* ignore */ }
+      return;
+    }
     const countStr = await SecureStore.getItemAsync(`${key}.n`);
     if (!countStr) return;
     const count = parseInt(countStr, 10);
