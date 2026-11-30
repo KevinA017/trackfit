@@ -35,9 +35,8 @@ export default function GrabarScreen() {
           const acc = loc.coords.accuracy ?? null;
           setCurrentPosition({ latitude: loc.coords.latitude, longitude: loc.coords.longitude });
           setAccuracy(acc);
-          if (acc !== null && acc <= 20) setGpsStatus('good');
-          else if (acc !== null && acc <= 50) setGpsStatus('good');
-          else if (acc !== null) setGpsStatus('weak');
+          if (acc === null || acc <= 50) setGpsStatus('good');
+          else setGpsStatus('weak');
         }
       );
     }
