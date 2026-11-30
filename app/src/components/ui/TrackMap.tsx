@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View, useColorScheme } from 'react-native';
 import MapView, { Polyline, Marker, Circle } from 'react-native-maps';
 import { useColors } from '@/hooks/use-colors';
@@ -26,6 +27,21 @@ export function TrackMap({
 }: TrackMapProps) {
   const colors = useColors();
   const scheme = useColorScheme();
+  const mapRef = useRef<MapView>(null);
+
+  // Follow the user whenever currentPosition updates (preparation + recording).
+  useEffect(() => {
+    if (!currentPosition) return;
+    mapRef.current?.animateToRegion(
+      {
+        latitude: currentPosition.latitude,
+        longitude: currentPosition.longitude,
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
+      },
+      400,
+    );
+  }, [currentPosition]);
 
   const start = route.length > 0 ? route[0] : null;
   const end = route.length > 1 ? route[route.length - 1] : null;
@@ -58,6 +74,7 @@ export function TrackMap({
       accessibilityLabel={accessibilityLabel}
     >
       <MapView
+        ref={mapRef}
         style={StyleSheet.absoluteFill}
         initialRegion={initialRegion}
         userInterfaceStyle={scheme === 'dark' ? 'dark' : 'light'}
