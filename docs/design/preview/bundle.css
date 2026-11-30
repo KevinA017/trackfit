@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* TrackFit — estilos de componentes. Todos los valores vienen de tokens.json. */
+.tf { font-family: var(--font-sans); color: var(--text); -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+.tf *, .tf *::before, .tf *::after { box-sizing: border-box; }
+.tf-tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.tf-ic { display: inline-block; flex: none; vertical-align: middle; }
+.tf-muted { color: var(--text-secondary); }
+.tf-row { display: flex; align-items: center; gap: var(--space-2); }
+.tf-col { display: flex; flex-direction: column; }
+.tf-t-title { font-size: 28px; line-height: 34px; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
+.tf-t-subtitle { font-size: 20px; line-height: 26px; font-weight: 600; margin: 0; }
+.tf-t-body { font-size: 16px; line-height: 24px; font-weight: 400; margin: 0; }
+.tf-t-label { font-size: 13px; line-height: 18px; font-weight: 500; margin: 0; }
+.tf-t-metric { font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -1px; }
+.tf-t-mcard { font-size: 24px; line-height: 30px; font-weight: 600; }
+
+/* Botones */
+.tf-btn { appearance: none; border: 0; font: inherit; font-size: 16px; line-height: 24px; font-weight: 600; height: var(--size-button); padding: 0 var(--space-6); border-radius: var(--radius-card); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); cursor: pointer; width: 100%; color: var(--text); background: transparent; white-space: nowrap; }
+.tf-btn:focus-visible, .tf-chip:focus-visible, .tf-seg button:focus-visible, .tf-check:focus-within .tf-box, .tf-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tf-btn--primary { background: var(--primary); color: var(--on-primary); }
+.tf-btn--secondary { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.tf-btn--danger { background: var(--danger); color: var(--on-danger); }
+.tf-btn--text { height: var(--size-touch); color: var(--primary); width: auto; padding: 0 var(--space-3); }
+.tf-btn--text.tf-btn--danger-text { color: var(--danger); background: transparent; }
+.tf-btn--xl { height: 64px; font-size: 18px; }
+.tf-btn[disabled], .tf-btn.is-disabled { background: var(--border); color: var(--text-secondary); box-shadow: none; cursor: default; }
+.tf-btn--text[disabled] { background: transparent; }
+.tf-spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: tf-spin .8s linear infinite; }
+@keyframes tf-spin { to { transform: rotate(360deg); } }
+
+/* Campo de texto */
+.tf-field { display: flex; flex-direction: column; gap: 6px; }
+.tf-field__label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text); }
+.tf-field__box { height: var(--size-field); border-radius: var(--radius-field); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); display: flex; align-items: center; padding: 0 var(--space-2) 0 var(--space-4); gap: var(--space-2); }
+.tf-field__box input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); outline: none; }
+.tf-field__box input::placeholder { color: var(--text-secondary); }
+.tf-field.is-focus .tf-field__box { box-shadow: inset 0 0 0 2px var(--primary); }
+.tf-field.is-error .tf-field__box { box-shadow: inset 0 0 0 2px var(--danger); }
+.tf-field__help { font-size: 13px; line-height: 18px; color: var(--text-secondary); display: flex; gap: 6px; align-items: flex-start; }
+.tf-field.is-error .tf-field__help { color: var(--danger); }
+.tf-field__eye { width: 40px; height: 40px; display: grid; place-items: center; color: var(--text-secondary); border-radius: 10px; }
+.tf-req { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.tf-req span { display: flex; gap: 6px; align-items: center; }
+.tf-req .ok { color: var(--primary); }
+
+/* Casilla */
+.tf-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 15px; line-height: 21px; cursor: pointer; min-height: var(--size-touch); padding: var(--space-3) 0; }
+.tf-box { flex: none; width: 24px; height: 24px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--border-strong); display: grid; place-items: center; color: transparent; background: var(--background); }
+.tf-check.is-on .tf-box { background: var(--primary); box-shadow: none; color: var(--on-primary); }
+.tf-check a, .tf-link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Chips de tipo */
+.tf-chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.tf-chip { appearance: none; border: 0; font: inherit; height: 40px; min-width: 48px; padding: 0 12px 0 10px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; background: var(--surface-raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; position: relative; }
+.tf-chip::after { content: ""; position: absolute; inset: -4px 0; }
+.tf-chip.is-on { background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.tf-chip--plain { padding: 0 16px; }
+.tf-type-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+.tf-type--run { color: var(--type-run); background: var(--type-run-soft); }
+.tf-type--walk { color: var(--type-walk); background: var(--type-walk-soft); }
+.tf-type--bike { color: var(--type-bike); background: var(--type-bike-soft); }
+.tf-type-tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 6px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; }
+
+/* Control segmentado */
+.tf-seg { display: flex; background: var(--surface); border-radius: var(--radius-field); padding: 4px; gap: 4px; box-shadow: inset 0 0 0 1px var(--border); }
+.tf-seg button { appearance: none; border: 0; flex: 1; height: 40px; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600; color: var(--text-secondary); background: transparent; cursor: pointer; }
+.tf-seg button.is-on { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgba(0,0,0,.06); }
+
+/* Tarjetas */
+.tf-card { background: var(--surface); border-radius: var(--radius-card); padding: var(--space-4); }
+.tf-acard { background: var(--surface); border-radius: var(--radius-card); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); cursor: pointer; }
+.tf-acard__head { display: flex; gap: var(--space-3); align-items: center; }
+.tf-acard__icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.tf-acard__title { font-size: 16px; line-height: 22px; font-weight: 600; }
+.tf-acard__date { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.tf-acard__stats { display: grid; grid-template-columns: 1fr 0.9fr 1.2fr; gap: var(--space-2); }
+.tf-acard__stats b { display: block; font-size: 18px; line-height: 24px; font-weight: 600; }
+.tf-acard__stats span { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.tf-acard__thumb { width: 64px; height: 44px; border-radius: 10px; margin-left: auto; overflow: hidden; flex: none; }
+.tf-mcard { background: var(--surface); border-radius: var(--radius-card); padding: var(--space-4); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tf-mcard__label { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-secondary); }
+.tf-mcard__value { font-size: 24px; line-height: 30px; font-weight: 600; white-space: nowrap; }
+.tf-mcard__value small { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-left: 3px; }
+.tf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+/* Barra de pestañas */
+.tf-tabbar { position: relative; z-index: 4; display: flex; background: var(--background); box-shadow: inset 0 1px 0 var(--border); padding: 6px 4px 0; height: calc(var(--size-tabbar) + 34px); flex: none; }
+.tf-tab { appearance: none; border: 0; background: transparent; font: inherit; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 4px; height: var(--size-tabbar); color: var(--text-secondary); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer; }
+.tf-tab__pill { width: 56px; height: 32px; border-radius: var(--radius-pill); display: grid; place-items: center; }
+.tf-tab.is-on { color: var(--primary); font-weight: 600; }
+.tf-tab.is-on .tf-tab__pill { background: var(--primary-soft); }
+.tf-tab--rec .tf-tab__pill { box-shadow: inset 0 0 0 1.5px currentColor; }
+.tf-tab--rec.is-on .tf-tab__pill { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+
+/* Hoja inferior */
+.tf-scrim { position: absolute; inset: 0; background: var(--scrim); display: flex; align-items: flex-end; z-index: 20; }
+.tf-sheet { width: 100%; background: var(--surface-raised); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; box-shadow: var(--shadow-sheet); padding: 10px var(--space-5) 42px; display: flex; flex-direction: column; gap: var(--space-4); }
+.tf-sheet__grab { width: 40px; height: 5px; border-radius: 3px; background: var(--border-strong); align-self: center; opacity: .6; }
+.tf-sheet__icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--danger-soft); color: var(--danger); }
+.tf-sheet__icon.neutral { background: var(--surface); color: var(--text); }
+.tf-sheet .tf-btns { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Skeleton */
+.tf-skel { background: var(--border); border-radius: 8px; position: relative; overflow: hidden; }
+.tf-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-100%); animation: tf-shim 1.4s infinite; }
+[data-theme="dark"] .tf-skel::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+@keyframes tf-shim { to { transform: translateX(100%); } }
+
+/* Banner */
+.tf-banner { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-field); font-size: 15px; line-height: 20px; font-weight: 500; }
+.tf-banner--error { background: var(--danger-soft); color: var(--danger); }
+.tf-banner--warn { background: var(--warning-soft); color: var(--warning); }
+.tf-banner--info { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-float); }
+.tf-banner__txt { flex: 1; }
+.tf-banner .tf-btn--text { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 0 var(--space-2); height: 40px; }
+
+/* Estado vacío */
+.tf-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3); padding: var(--space-8) var(--space-5); }
+.tf-empty p { margin: 0; }
+
+/* Indicador GPS */
+.tf-gps { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 12px; border-radius: var(--radius-pill); background: var(--surface-raised); box-shadow: var(--shadow-float); font-size: 14px; font-weight: 600; color: var(--text); }
+.tf-gps__dot { width: 10px; height: 10px; border-radius: 50%; }
+.tf-gps--good .tf-gps__dot { background: var(--primary); }
+.tf-gps--weak { background: var(--warning-soft); color: var(--warning); }
+.tf-gps--weak .tf-gps__dot { background: var(--warning); }
+.tf-gps--search .tf-gps__dot { background: var(--text-secondary); animation: tf-pulse 1.2s infinite; }
+@keyframes tf-pulse { 50% { opacity: .3; } }
+
+/* Mapa (marcador de posición) */
+.tf-map { position: relative; overflow: hidden; background: var(--map-land); }
+.tf-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tf-map .land { fill: var(--map-land); } .tf-map .road { stroke: var(--map-road); fill: none; } .tf-map .park { fill: var(--map-park); } .tf-map .water { fill: var(--map-water); }
+.tf-map .route { stroke: var(--primary); fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.tf-map .route-halo { stroke: var(--background); fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.tf-map .acc { fill: var(--primary); opacity: .16; } .tf-map .me { fill: var(--primary); stroke: var(--background); stroke-width: 3; }
+.tf-map .mk-start { fill: var(--primary); stroke: var(--background); stroke-width: 3; }
+.tf-map .mk-end { fill: var(--text); stroke: var(--background); stroke-width: 3; }
+.tf-map__attr { position: absolute; left: 10px; font-size: 11px; line-height: 14px; font-weight: 600; color: var(--text-secondary); background: var(--background); opacity: .9; padding: 2px 6px; border-radius: 6px; }
+.tf-map__legal { left: auto; right: 10px; text-decoration: underline; }
+
+/* Avatar */
+.tf-avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 32px; font-weight: 700; flex: none; }
+
+/* Lista */
+.tf-list { background: var(--surface); border-radius: var(--radius-card); overflow: hidden; }
+.tf-li { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: 0 var(--space-4); font-size: 16px; }
+.tf-li + .tf-li { box-shadow: inset 0 1px 0 var(--border); }
+.tf-li__end { margin-left: auto; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
+
+/* ===== Teléfono (solo para maquetas) ===== */
+.tf-phone { width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative; background: var(--background); color: var(--text); box-shadow: 0 0 0 1px var(--border), 0 12px 40px rgba(17,24,39,.14); display: flex; flex-direction: column; font-family: var(--font-sans); flex: none; }
+.tf-phone--360 { width: 360px; height: 800px; }
+.tf-status { height: 54px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 36px; font-size: 16px; font-weight: 600; position: relative; z-index: 5; color: var(--text); }
+.tf-status__isl { position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; background: #000; border-radius: 20px; }
+.tf-status__r { display: flex; gap: 6px; align-items: center; }
+.tf-home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--text); z-index: 30; }
+.tf-scroll { flex: 1; overflow: hidden; padding: 0 var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.tf-scroll.is-live { overflow-y: auto; scrollbar-width: none; }
+.tf-topbar { height: 52px; display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-2); flex: none; }
+.tf-iconbtn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--text); background: transparent; border: 0; cursor: pointer; flex: none; }
+.tf-iconbtn--float { background: var(--surface-raised); box-shadow: var(--shadow-float); }
+.tf-menu { position: absolute; right: 12px; top: 100px; width: 200px; background: var(--surface-raised); border-radius: var(--radius-field); box-shadow: 0 8px 28px rgba(0,0,0,.18), 0 0 0 1px var(--border); z-index: 15; overflow: hidden; }
+.tf-menu div { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 16px; }
+.tf-menu div + div { box-shadow: inset 0 1px 0 var(--border); }
+.tf-recpanel { background: var(--surface-raised); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; box-shadow: var(--shadow-sheet); padding: var(--space-4) var(--space-5) 42px; display: flex; flex-direction: column; gap: var(--space-4); position: relative; z-index: 4; }
+.tf-dim { opacity: .45; }
+.tf-section-h { display: flex; align-items: baseline; justify-content: space-between; margin-top: var(--space-2); }
+.tf-month { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .6px; margin: var(--space-2) 0 calc(var(--space-2) * -1); }
+.tf-chart text { fill: var(--text-secondary); font-size: 11px; font-family: var(--font-sans); }
+.tf-chart .bar { fill: var(--border-strong); } .tf-chart .bar.cur { fill: var(--primary); }
+.tf-chart .grid { stroke: var(--border); } .tf-chart .line { stroke: var(--primary); fill: none; stroke-width: 2.5; }
+.tf-chart .area { fill: var(--primary); opacity: .16; } .tf-chart .aline { stroke: var(--primary); fill: none; stroke-width: 2; }
+.tf-chart .tip { fill: var(--text); } .tf-chart .tiptx { fill: var(--background); font-weight: 600; font-size: 12px; }
+.tf-wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 700; letter-spacing: -1px; color: var(--text); }
+.tf-wordmark i { font-style: normal; color: var(--primary); }
+.tf-wordmark__mark { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+
+/* Lienzo de las tarjetas de pantalla */
+.tf-board { display: flex; gap: 40px; padding: 24px; align-items: flex-start; background: transparent; }
+.tf-board__item { display: flex; flex-direction: column; gap: 12px; }
+.tf-board__label { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--text); display: flex; gap: 8px; align-items: center; }
+.tf-board__label span { font-weight: 500; color: var(--text-secondary); }
+.tf-scroll > * { flex-shrink: 0; }
+.tf-scroll.is-bottom { justify-content: flex-end; }
+.tf-chips--nowrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+.tf-chips--nowrap .tf-chip { flex: none; }

@@ -91,9 +91,10 @@ Expo · React Native · TypeScript · expo-router · expo-location · react-nati
 
 ## Equipo
 
-| Nombre | Rol |
-|--------|-----|
-| _(completar)_ | _(completar)_ |
+- Atondo Ojeda Dario Alejandro
+- Cardenas Benitez Saul Ramses
+- Soto Ramirez Kevin Alan
+- Sanchez Medina Angel Obed
 
 ## Licencia
 
