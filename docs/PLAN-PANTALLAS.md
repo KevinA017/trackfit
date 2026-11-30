@@ -43,14 +43,14 @@ Cómo usar este plan:
 
 ## Fase 3 — Grabar (03–06 y confirmaciones)
 
-- [ ] 03 Permiso de ubicación antes del diálogo del sistema; 03b Permiso denegado con "Abrir ajustes". Solo la primera vez.
-- [ ] 04 Preparar: mapa con posición y círculo de precisión, chips de tipo (recuerda el último), indicador GPS (buscando / bueno / débil), "Iniciar" desactivado con "Buscando señal GPS…" sin posición.
-- [ ] Store de grabación (zustand): puntos, tiempo en movimiento (sin contar pausas), distancia, desnivel positivo, ritmo o velocidad actual. Solo en primer plano con `expo-location`.
-- [ ] 05 Grabando: ruta en vivo, cuatro métricas (tiempo y distancia grandes, cifras tabulares), Pausar y Finalizar (64 de alto), banner "Señal GPS débil. Seguimos intentando."
-- [ ] 05b Pausada: banner "Pausada", métricas atenuadas, Reanudar y Finalizar.
-- [ ] Hoja "¿Finalizar actividad?" con "Finalizar" y "Seguir grabando".
-- [ ] 06 Resumen: mapa encuadrado con inicio y fin, cuatro tarjetas, título opcional con ayuda, "Guardar actividad" con `save_activity`, estado guardando, error "No pudimos guardar la actividad. Tu ruta sigue aquí." con "Reintentar" sin perder datos.
-- [ ] Hoja "¿Descartar actividad?"; al descartar vuelve a Preparar.
+- [x] 03 Permiso de ubicación antes del diálogo del sistema; 03b Permiso denegado con "Abrir ajustes". Solo la primera vez.
+- [x] 04 Preparar: mapa con posición y círculo de precisión, chips de tipo (recuerda el último), indicador GPS (buscando / bueno / débil), "Iniciar" desactivado con "Buscando señal GPS…" sin posición.
+- [x] Store de grabación (zustand): puntos, tiempo en movimiento (sin contar pausas), distancia, desnivel positivo, ritmo o velocidad actual. Solo en primer plano con `expo-location`.
+- [x] 05 Grabando: ruta en vivo, cuatro métricas (tiempo y distancia grandes, cifras tabulares), Pausar y Finalizar (64 de alto), banner "Señal GPS débil. Seguimos intentando."
+- [x] 05b Pausada: banner "Pausada", métricas atenuadas, Reanudar y Finalizar.
+- [x] Hoja "¿Finalizar actividad?" con "Finalizar" y "Seguir grabando".
+- [x] 06 Resumen: mapa encuadrado con inicio y fin, cuatro tarjetas, título opcional con ayuda, "Guardar actividad" con `save_activity`, estado guardando, error "No pudimos guardar la actividad. Tu ruta sigue aquí." con "Reintentar" sin perder datos.
+- [x] Hoja "¿Descartar actividad?"; al descartar vuelve a Preparar.
 
 ## Fase 4 — Historial y detalle (07, 08)
 
