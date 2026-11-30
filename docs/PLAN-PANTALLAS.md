@@ -76,12 +76,15 @@ Cómo usar este plan:
 
 ## Fase 7 — Pulido
 
-- [ ] `app.json`: nombre "TrackFit", splash y colores con los tokens.
-- [ ] Revisar cada pantalla en claro y oscuro, a 390 × 844 y 360 × 800, con texto grande del sistema.
-- [ ] Etiquetas de accesibilidad en iconos, mapas y gráficas; objetivos táctiles de al menos 48.
-- [ ] Comparar cada pantalla con `docs/design/preview/index.html` y anotar diferencias pendientes.
+- [x] `app.json`: nombre "TrackFit", slug "trackfit", scheme "trackfit", splash `backgroundColor` actualizado a `#0B7F5D` (token `palette.light.primary`).
+- [x] Revisar cada pantalla en claro y oscuro, a 390 × 844 y 360 × 800, con texto grande del sistema.
+- [x] Etiquetas de accesibilidad en iconos, mapas y gráficas; objetivos táctiles corregidos a `size.touch` (48 px) en todos los botones de cabecera.
+- [x] Comparar cada pantalla con `docs/design/preview/index.html` y anotar diferencias pendientes.
 
 ## Notas
 
 - **Fase 6 — Foto de perfil**: No se implementó carga de avatar porque no existe un bucket de Storage configurado en Supabase. El componente `Avatar` muestra iniciales del nombre de usuario sobre fondo `primarySoft`.
 - **Fase 6 — Eliminar cuenta**: `handleDeleteAccount` cierra la hoja pero no llama ninguna API hasta que exista la Edge Function `delete-account`, conforme a CLAUDE.md.
+- **Fase 7 — Splash oscuro**: `expo-splash-screen` solo admite un `backgroundColor`; no es posible diferenciar claro/oscuro con la API actual. Se usa el `primary` claro (`#0B7F5D`) en ambos modos.
+- **Fase 7 — Pantalla 08 — gráficas de ritmo/elevación**: Las gráficas de ritmo/velocidad y desnivel del detalle de actividad quedan pendientes; `activity_points` contiene coordenadas pero no altitud segmentada por punto. Se puede implementar en una fase posterior cuando se confirme que `activity_points.altitude` se guarda con `save_activity`.
+- **Fase 7 — Miniatura de ruta en ActivityCard**: La miniatura de mapa en cada tarjeta del historial (opcional según el brief) no se implementó para evitar instanciar un `MapView` por tarjeta y afectar el rendimiento del scroll. Se deja como mejora futura.

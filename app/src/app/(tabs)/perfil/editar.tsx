@@ -6,7 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { supabase } from '@/lib/supabase';
 import { useColors } from '@/hooks/use-colors';
-import { space, typography } from '@/constants/tokens';
+import { size, space, typography } from '@/constants/tokens';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/TextField';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   headerBtn: {
-    minWidth: 44,
-    minHeight: 44,
+    minWidth: size.touch,
+    minHeight: size.touch,
     justifyContent: 'center',
     padding: space[2],
   },

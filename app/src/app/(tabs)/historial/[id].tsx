@@ -6,7 +6,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { supabase } from '@/lib/supabase';
 import { useColors } from '@/hooks/use-colors';
-import { radius, space, typography } from '@/constants/tokens';
+import { radius, size, space, typography } from '@/constants/tokens';
 import { MetricCard } from '@/components/ui/MetricCard';
 import { TypeTag } from '@/components/ui/TypeTag';
 import { TrackMap, type LatLng } from '@/components/ui/TrackMap';
@@ -246,10 +246,10 @@ const styles = StyleSheet.create({
     paddingVertical: space[2],
     borderBottomWidth: 1,
   },
-  backBtn: { padding: space[2], minWidth: 44, minHeight: 44, justifyContent: 'center' },
+  backBtn: { padding: space[2], minWidth: size.touch, minHeight: size.touch, justifyContent: 'center' },
   titleText: { flex: 1, paddingHorizontal: space[2] },
   titleInput: { flex: 1, paddingHorizontal: space[2] },
-  menuBtn: { padding: space[2], minWidth: 44, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
+  menuBtn: { padding: space[2], minWidth: size.touch, minHeight: size.touch, justifyContent: 'center', alignItems: 'center' },
   menu: {
     position: 'absolute',
     top: 56,
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     gap: space[2],
     paddingHorizontal: space[4],
     paddingVertical: space[3],
-    minHeight: 48,
+    minHeight: size.touch,
   },
   content: { gap: space[4], paddingBottom: space[8] },
   map: { height: 260 },
