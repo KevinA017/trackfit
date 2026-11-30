@@ -1,0 +1,82 @@
+/* TrackFit — generado desde tokens.json */
+:root, [data-theme="light"] {
+  --primary: #0B7F5D;
+  --on-primary: #FFFFFF;
+  --primary-soft: #ECF8F2;
+  --danger: #C9271B;
+  --on-danger: #FFFFFF;
+  --danger-soft: #FEE4E2;
+  --warning: #A15C07;
+  --warning-soft: #FEF7C3;
+  --background: #FFFFFF;
+  --surface: #F4F6F8;
+  --surface-raised: #FFFFFF;
+  --text: #111827;
+  --text-secondary: #5B6573;
+  --border: #E2E6EB;
+  --border-strong: #8A94A3;
+  --focus: #0B7F5D;
+  --scrim: rgba(11,15,20,0.48);
+  --type-run: #B0390A;
+  --type-run-soft: #FDEBDD;
+  --type-walk: #175CD3;
+  --type-walk-soft: #E0EEFB;
+  --type-bike: #7A3EC8;
+  --type-bike-soft: #F1E8FB;
+  --map-land: #EEF1EC;
+  --map-road: #FFFFFF;
+  --map-park: #D7EBD9;
+  --map-water: #CFE3F2;
+  --shadow-sheet: 0 -4px 24px rgba(17,24,39,0.12);
+  --shadow-float: 0 2px 8px rgba(17,24,39,0.16);
+}
+[data-theme="dark"] {
+  --primary: #34D399;
+  --on-primary: #0B0F14;
+  --primary-soft: #0F2A21;
+  --danger: #F97066;
+  --on-danger: #0B0F14;
+  --danger-soft: #3A1513;
+  --warning: #FDE272;
+  --warning-soft: #3A2E0C;
+  --background: #0B0F14;
+  --surface: #151B23;
+  --surface-raised: #1C2430;
+  --text: #F3F4F6;
+  --text-secondary: #9AA4B2;
+  --border: #263040;
+  --border-strong: #6B7584;
+  --focus: #34D399;
+  --scrim: rgba(0,0,0,0.64);
+  --type-run: #FDB022;
+  --type-run-soft: #3A2414;
+  --type-walk: #84ADFF;
+  --type-walk-soft: #14273D;
+  --type-bike: #C4A5F5;
+  --type-bike-soft: #2A1F3D;
+  --map-land: #121820;
+  --map-road: #232C38;
+  --map-park: #17261F;
+  --map-water: #10202E;
+  --shadow-sheet: 0 -4px 24px rgba(0,0,0,0.5);
+  --shadow-float: 0 2px 8px rgba(0,0,0,0.6);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --size-button: 56px;
+  --size-touch: 48px;
+  --size-field: 52px;
+  --size-tabbar: 64px;
+  --font-sans: Inter, -apple-system, "SF Pro Text", Roboto, system-ui, sans-serif;
+}
